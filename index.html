@@ -235,11 +235,35 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 40px">
 <p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #22D3EE">lim (busywork) → 0</p>
 <h2 style="margin: 0; max-width: 1100px; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 136px; line-height: 0.88; letter-spacing: -0.06em">What would you automate first?</h2>
-<form action="https://formspree.io/f/xlgwrzyy" method="POST" style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 12px; max-width: 760px">
-<label for="sw-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
-<input id="sw-email" name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com" style="flex: 1 1 320px; min-height: 62px; padding: 0 26px; border-radius: 999px; border: 2px solid #3F3F46; background: #18181B; color: #F4F4F0; font: inherit; font-size: 18px">
+<form id="nw-contact" action="https://nebulawebonline.app.n8n.cloud/webhook/nebula-web/contact" method="POST" style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; max-width: 760px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A1A1AA">Your name<input name="name" type="text" required autocomplete="name" placeholder="Jane Smith" style="font: inherit; font-size: 17px; color: #F4F4F0; background: #18181B; border: 2px solid #3F3F46; border-radius: 14px; padding: 16px 20px; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A1A1AA">Email<input name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com" style="font: inherit; font-size: 17px; color: #F4F4F0; background: #18181B; border: 2px solid #3F3F46; border-radius: 14px; padding: 16px 20px; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A1A1AA; grid-column: 1 / -1">Business <span style="color: #71717A">(optional)</span><input name="business" type="text" autocomplete="organization" placeholder="What's your business?" style="font: inherit; font-size: 17px; color: #F4F4F0; background: #18181B; border: 2px solid #3F3F46; border-radius: 14px; padding: 16px 20px; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A1A1AA; grid-column: 1 / -1">What eats up your time?<textarea name="message" rows="3" placeholder="Answering leads, sending quotes, chasing invoices…" style="font: inherit; font-size: 17px; color: #F4F4F0; background: #18181B; border: 2px solid #3F3F46; border-radius: 14px; padding: 16px 20px; box-sizing: border-box; width: 100%; resize: vertical"></textarea></label>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
 <button type="submit" style="min-height: 62px; padding: 0 32px; border-radius: 999px; border: 0; background: #22D3EE; color: #0B0B0C; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Get my game plan →</button>
+<p id="nw-status" role="status" aria-live="polite" style="margin: 0; font-size: 16px; color: #22D3EE"></p>
+</div>
 </form>
+<script>
+(function () {
+  var f = document.getElementById('nw-contact'), s = document.getElementById('nw-status');
+  if (!f || !window.fetch) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = f.querySelector('button[type=submit]');
+    var data = new URLSearchParams(new FormData(f));
+    data.append('page', location.href);
+    btn.disabled = true; s.style.color = '#A1A1AA'; s.textContent = 'Sending…';
+    fetch(f.action, { method: 'POST', body: data })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () { f.reset(); s.style.color = '#22D3EE'; s.textContent = 'Got it, thanks! Check your inbox. I\'ll be in touch within one business day.'; })
+      .catch(function () { s.style.color = '#FCA5A5'; s.textContent = 'Something went wrong. Please call or text 941-600-9697.'; })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
 <p style="margin: 20px 0 0; font-size: 16px; color: #A1A1AA">Or call <a href="tel:+19416009697" style="color: #F4F4F0">941-600-9697</a>. Free 20-minute chat, no pitch deck.</p>
 </div>
 </section>
